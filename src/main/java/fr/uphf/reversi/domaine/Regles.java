@@ -4,8 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Regles {
+    private static final int[][] DIRECTIONS = {
+        {-1, -1}, {-1, 0}, {-1, 1},
+        { 0, -1},          { 0, 1},
+        { 1, -1}, { 1, 0}, { 1, 1}
+    };
+
     public List<Position> pionsRetournes(Plateau p, Position caseJouee, Couleur joueur) {
-        return retournesDansDirection(p, caseJouee, joueur, 1, 0);
+        List<Position> resultat = new ArrayList<>();
+        for (int[] d : DIRECTIONS) {
+            resultat.addAll(retournesDansDirection(p, caseJouee, joueur, d[0], d[1]));
+        }
+        return resultat;
     }
 
     private List<Position> retournesDansDirection(Plateau p, Position caseJouee, Couleur joueur, int dl, int dc) {
