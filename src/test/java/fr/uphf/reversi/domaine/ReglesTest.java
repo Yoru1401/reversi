@@ -45,4 +45,10 @@ class ReglesTest {
         assertTrue(r.isEmpty());
     }
 
+    @Test
+    void coupHorsPlateauNeRetourneRien() {
+        List<Position> r = regles.pionsRetournes(Plateau.initial(), new Position(8, 0), Couleur.NOIR);
+        assertTrue(r.isEmpty());
+    }
+
 }
