@@ -29,4 +29,10 @@ class ReglesTest {
         assertTrue(r.isEmpty());
     }
 
+    @Test
+    void coupVersLEstRetourne() {
+        List<Position> r = regles.pionsRetournes(Plateau.initial(), new Position(3, 2), Couleur.NOIR);
+        assertEquals(List.of(new Position(3, 3)), r);
+    }
+
 }
