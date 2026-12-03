@@ -12,6 +12,9 @@ public class Regles {
             candidats.add(pos);
             pos = new Position(pos.ligne() + dl, pos.colonne() + dc);
         }
-        return candidats; // pas encore de vérification de fermeture : aucun test ne l'exige
+        if (p.contient(pos) && p.get(pos) == joueur) {
+            return candidats;
+        }
+        return new ArrayList<>();
     }
 }
