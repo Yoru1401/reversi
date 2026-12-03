@@ -11,8 +11,8 @@ public class Regles {
     };
 
     public List<Position> pionsRetournes(Plateau p, Position caseJouee, Couleur joueur) {
-        if (p.get(caseJouee) != null) {
-            return new ArrayList<>(); // case déjà occupée : coup illégal
+        if (!p.contient(caseJouee) || p.get(caseJouee) != null) {
+            return new ArrayList<>(); // hors plateau ou case occupée : coup illégal
         }
         List<Position> resultat = new ArrayList<>();
         for (int[] d : DIRECTIONS) {
