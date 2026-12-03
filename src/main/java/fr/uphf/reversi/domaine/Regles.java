@@ -5,12 +5,15 @@ import java.util.List;
 
 public class Regles {
     private static final int[][] DIRECTIONS = {
-        {-1, -1}, {-1, 0}, {-1, 1},
-        { 0, -1},          { 0, 1},
-        { 1, -1}, { 1, 0}, { 1, 1}
+            { -1, -1 }, { -1, 0 }, { -1, 1 },
+            { 0, -1 }, { 0, 1 },
+            { 1, -1 }, { 1, 0 }, { 1, 1 }
     };
 
     public List<Position> pionsRetournes(Plateau p, Position caseJouee, Couleur joueur) {
+        if (p.get(caseJouee) != null) {
+            return new ArrayList<>(); // case déjà occupée : coup illégal
+        }
         List<Position> resultat = new ArrayList<>();
         for (int[] d : DIRECTIONS) {
             resultat.addAll(retournesDansDirection(p, caseJouee, joueur, d[0], d[1]));
