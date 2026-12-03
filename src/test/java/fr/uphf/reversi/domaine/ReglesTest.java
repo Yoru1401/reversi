@@ -1,8 +1,10 @@
 package fr.uphf.reversi.domaine;
 
-import org.junit.jupiter.api.Test;
 import java.util.List;
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
 
 class ReglesTest {
     private final Regles regles = new Regles();
@@ -18,4 +20,13 @@ class ReglesTest {
         List<Position> r = regles.pionsRetournes(Plateau.initial(), new Position(2, 3), Couleur.NOIR);
         assertEquals(List.of(new Position(3, 3)), r);
     }
+
+    @Test
+    void suiteNonFermeeNeRetourneRien() {
+        Plateau p = new Plateau();
+        p.poser(new Position(1, 0), Couleur.BLANC);
+        List<Position> r = regles.pionsRetournes(p, new Position(0, 0), Couleur.NOIR);
+        assertTrue(r.isEmpty());
+    }
+
 }
