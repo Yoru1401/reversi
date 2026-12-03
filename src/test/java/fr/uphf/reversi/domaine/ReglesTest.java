@@ -35,4 +35,14 @@ class ReglesTest {
         assertEquals(List.of(new Position(3, 3)), r);
     }
 
+    @Test
+    void coupSurCaseOccupeeNeRetourneRien() {
+        Plateau p = new Plateau();
+        p.poser(new Position(0, 1), Couleur.BLANC);
+        p.poser(new Position(0, 2), Couleur.BLANC);
+        p.poser(new Position(0, 3), Couleur.NOIR);
+        List<Position> r = regles.pionsRetournes(p, new Position(0, 1), Couleur.NOIR);
+        assertTrue(r.isEmpty());
+    }
+
 }
