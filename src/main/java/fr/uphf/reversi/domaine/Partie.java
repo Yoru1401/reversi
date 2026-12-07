@@ -23,6 +23,17 @@ public class Partie {
         return joueurCourant;
     }
 
+    private boolean aUnCoup(Couleur c) {
+        for (int l = 0; l < Plateau.TAILLE; l++) {
+            for (int col = 0; col < Plateau.TAILLE; col++) {
+                if (!regles.pionsRetournes(plateau, new Position(l, col), c).isEmpty()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     public boolean jouer(Position pos) {
         List<Position> retournes = regles.pionsRetournes(plateau, pos, joueurCourant);
         if (retournes.isEmpty()) {
@@ -33,7 +44,10 @@ public class Partie {
         for (Position r : retournes) {
             plateau.poser(r, joueurCourant);
         }
-        joueurCourant = joueurCourant.adverse();
+        if (aUnCoup(joueurCourant.adverse())) {
+            joueurCourant = joueurCourant.adverse();
+        }
+
         return true;
     }
 }
