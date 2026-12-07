@@ -1,7 +1,10 @@
 package fr.uphf.reversi.domaine;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 class PartieTest {
 
@@ -9,8 +12,17 @@ class PartieTest {
     void premierCoupEstAppliqueEtDonneLeTraitABlanc() {
         Partie partie = new Partie();
         assertTrue(partie.jouer(new Position(2, 3)));
-        assertEquals(Couleur.NOIR, partie.plateau().get(new Position(2, 3)));  // pion posé
-        assertEquals(Couleur.NOIR, partie.plateau().get(new Position(3, 3)));  // pion retourné
+        assertEquals(Couleur.NOIR, partie.plateau().get(new Position(2, 3))); // pion posé
+        assertEquals(Couleur.NOIR, partie.plateau().get(new Position(3, 3))); // pion retourné
         assertEquals(Couleur.BLANC, partie.joueurCourant());
     }
+
+    @Test
+    void coupIllegalEstRefuse() {
+        Partie partie = new Partie();
+        assertFalse(partie.jouer(new Position(0, 0)));
+        assertNull(partie.plateau().get(new Position(0, 0)));
+        assertEquals(Couleur.NOIR, partie.joueurCourant());
+    }
+
 }
