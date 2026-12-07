@@ -39,4 +39,9 @@ class PartieTest {
         assertEquals(Couleur.NOIR, partie.joueurCourant()); // Blanc passe, Noir rejoue
     }
 
+    @Test
+    void partieInitialeNEstPasTerminee() {
+        assertFalse(new Partie().estTerminee());
+    }
+
 }
