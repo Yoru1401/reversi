@@ -25,4 +25,18 @@ class PartieTest {
         assertEquals(Couleur.NOIR, partie.joueurCourant());
     }
 
+    @Test
+    void joueurSansCoupPasseSonTour() {
+        Plateau p = new Plateau();
+        p.poser(new Position(0, 0), Couleur.NOIR);
+        p.poser(new Position(0, 1), Couleur.BLANC);
+        p.poser(new Position(7, 0), Couleur.NOIR);
+        p.poser(new Position(7, 1), Couleur.BLANC);
+        Partie partie = new Partie(p);
+
+        partie.jouer(new Position(0, 2));
+
+        assertEquals(Couleur.NOIR, partie.joueurCourant()); // Blanc passe, Noir rejoue
+    }
+
 }
