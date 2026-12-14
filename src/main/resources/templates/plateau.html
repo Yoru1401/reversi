@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reversi</title>
+    <style>
+        table { border-collapse: collapse; }
+        td { width: 44px; height: 44px; background: #2e7d32; border: 1px solid #1b5e20;
+             text-align: center; font-size: 30px; padding: 0; }
+        td a { display: block; width: 100%; height: 100%; }
+        .noir { color: black; }  .blanc { color: white; }
+    </style>
+</head>
+<body>
+    <p>Au tour de : <b th:text="${joueur}"></b> — Noir <span th:text="${noirs}"></span>,
+       Blanc <span th:text="${blancs}"></span></p>
+    <p th:if="${message}" th:text="${message}"></p>
+    <table>
+        <tr th:each="ligne, l : ${cases}">
+            <td th:each="contenu, c : ${ligne}">
+                <span th:if="${contenu == 'NOIR'}" class="noir">●</span>
+                <span th:if="${contenu == 'BLANC'}" class="blanc">●</span>
+                <a th:if="${contenu == 'VIDE'}" th:href="@{/jouer(l=${l.index},c=${c.index})}"></a>
+            </td>
+        </tr>
+    </table>
+    <p><a th:href="@{/nouvelle}">Nouvelle partie</a></p>
+</body>
+</html>
