@@ -50,4 +50,9 @@ public class Partie {
 
         return true;
     }
+
+    public boolean estTerminee() {
+        return false;
+    }
+
 }
