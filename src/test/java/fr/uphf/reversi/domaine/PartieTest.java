@@ -44,7 +44,7 @@ class PartieTest {
         assertFalse(new Partie(new NotificationEspion()).estTerminee());
     }
 
-        @Test
+    @Test
     void partieTermineeQuandPersonneNePeutJouer() {
         Plateau p = new Plateau();
         p.poser(new Position(0, 0), Couleur.NOIR);
@@ -57,6 +57,24 @@ class PartieTest {
         partie.jouer(new Position(7, 2)); // plus aucun pion blanc
 
         assertTrue(partie.estTerminee());
+    }
+
+    @Test
+    void finDePartieNotifieLeScoreUneSeuleFois() {
+        Plateau p = new Plateau();
+        p.poser(new Position(0, 0), Couleur.NOIR);
+        p.poser(new Position(0, 1), Couleur.BLANC);
+        p.poser(new Position(7, 0), Couleur.NOIR);
+        p.poser(new Position(7, 1), Couleur.BLANC);
+        NotificationEspion espion = new NotificationEspion();
+        Partie partie = new Partie(p, espion);
+
+        partie.jouer(new Position(0, 2)); // Blanc passe : la partie continue
+        partie.jouer(new Position(7, 2)); // fin
+
+        assertEquals(1, espion.appels);
+        assertEquals(6, espion.noirs);
+        assertEquals(0, espion.blancs);
     }
 
 }
