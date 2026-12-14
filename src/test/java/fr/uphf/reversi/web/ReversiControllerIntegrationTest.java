@@ -9,7 +9,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
@@ -23,15 +22,13 @@ class ReversiControllerIntegrationTest {
     MockMvc mvc;
 
     @Test
-    void unCoupJoueParHttpEstAppliqueEtAffiche() throws Exception {
+    void unCoupJoueParHttpEstAppliqueEtAfficheEnUneSeuleRequete() throws Exception {
+        // Une seule partie partagée (un seul contrôleur) : on repart d'une partie neuve
         mvc.perform(get("/nouvelle"))
            .andExpect(status().is3xxRedirection());
 
-        mvc.perform(get("/jouer").param("l", "2").param("c", "3"))
-           .andExpect(status().is3xxRedirection())
-           .andExpect(redirectedUrl("/"));
-
-        MvcResult resultat = mvc.perform(get("/"))
+        // Noir joue (2,3) : la page revient directement, sans redirection (1 requête)
+        MvcResult resultat = mvc.perform(get("/jouer").param("l", "2").param("c", "3"))
            .andExpect(status().isOk())
            .andExpect(view().name("plateau"))
            .andExpect(model().attribute("noirs", 4))

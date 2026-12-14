@@ -30,10 +30,11 @@ public class ReversiController {
         return "plateau";
     }
 
+    // Écoconception : 1 requête par clic au lieu de 2 (plus de redirection)
     @GetMapping("/jouer")
-    public String jouer(@RequestParam("l") int l, @RequestParam("c") int c) {
+    public String jouer(@RequestParam("l") int l, @RequestParam("c") int c, Model model) {
         partie.jouer(new Position(l, c)); // le domaine décide si le coup est légal
-        return "redirect:/";
+        return afficher(model);
     }
 
     @GetMapping("/nouvelle")
