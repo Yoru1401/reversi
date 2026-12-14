@@ -17,8 +17,13 @@ public class Partie {
         this.notifications = notifications;
     }
 
-    public Plateau plateau() { return plateau; }
-    public Couleur joueurCourant() { return joueurCourant; }
+    public Plateau plateau() {
+        return plateau;
+    }
+
+    public Couleur joueurCourant() {
+        return joueurCourant;
+    }
 
     private boolean aUnCoup(Couleur c) {
         for (int l = 0; l < Plateau.TAILLE; l++) {
@@ -43,6 +48,10 @@ public class Partie {
         }
         if (aUnCoup(joueurCourant.adverse())) {
             joueurCourant = joueurCourant.adverse();
+        }
+
+        if (estTerminee()) {
+            notifications.partieTerminee(plateau.compter(Couleur.NOIR), plateau.compter(Couleur.BLANC));
         }
 
         return true;
