@@ -5,23 +5,20 @@ import java.util.List;
 public class Partie {
     private final Plateau plateau;
     private final Regles regles = new Regles();
+    private final NotificationPort notifications;
     private Couleur joueurCourant = Couleur.NOIR;
 
-    public Partie() {
-        this(Plateau.initial());
+    public Partie(NotificationPort notifications) {
+        this(Plateau.initial(), notifications);
     }
 
-    public Partie(Plateau plateau) {
+    public Partie(Plateau plateau, NotificationPort notifications) {
         this.plateau = plateau;
-    } // sert aux tests : on fixe une position précise
-
-    public Plateau plateau() {
-        return plateau;
+        this.notifications = notifications;
     }
 
-    public Couleur joueurCourant() {
-        return joueurCourant;
-    }
+    public Plateau plateau() { return plateau; }
+    public Couleur joueurCourant() { return joueurCourant; }
 
     private boolean aUnCoup(Couleur c) {
         for (int l = 0; l < Plateau.TAILLE; l++) {

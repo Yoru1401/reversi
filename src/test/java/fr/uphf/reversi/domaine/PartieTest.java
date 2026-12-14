@@ -10,7 +10,7 @@ class PartieTest {
 
     @Test
     void premierCoupEstAppliqueEtDonneLeTraitABlanc() {
-        Partie partie = new Partie();
+        Partie partie = new Partie(new NotificationEspion());
         assertTrue(partie.jouer(new Position(2, 3)));
         assertEquals(Couleur.NOIR, partie.plateau().get(new Position(2, 3))); // pion posé
         assertEquals(Couleur.NOIR, partie.plateau().get(new Position(3, 3))); // pion retourné
@@ -19,7 +19,7 @@ class PartieTest {
 
     @Test
     void coupIllegalEstRefuse() {
-        Partie partie = new Partie();
+        Partie partie = new Partie(new NotificationEspion());
         assertFalse(partie.jouer(new Position(0, 0)));
         assertNull(partie.plateau().get(new Position(0, 0)));
         assertEquals(Couleur.NOIR, partie.joueurCourant());
@@ -32,7 +32,7 @@ class PartieTest {
         p.poser(new Position(0, 1), Couleur.BLANC);
         p.poser(new Position(7, 0), Couleur.NOIR);
         p.poser(new Position(7, 1), Couleur.BLANC);
-        Partie partie = new Partie(p);
+        Partie partie = new Partie(p, new NotificationEspion());
 
         partie.jouer(new Position(0, 2));
 
@@ -41,7 +41,7 @@ class PartieTest {
 
     @Test
     void partieInitialeNEstPasTerminee() {
-        assertFalse(new Partie().estTerminee());
+        assertFalse(new Partie(new NotificationEspion()).estTerminee());
     }
 
         @Test
@@ -51,7 +51,7 @@ class PartieTest {
         p.poser(new Position(0, 1), Couleur.BLANC);
         p.poser(new Position(7, 0), Couleur.NOIR);
         p.poser(new Position(7, 1), Couleur.BLANC);
-        Partie partie = new Partie(p);
+        Partie partie = new Partie(p, new NotificationEspion());
 
         partie.jouer(new Position(0, 2)); // Blanc passe
         partie.jouer(new Position(7, 2)); // plus aucun pion blanc
