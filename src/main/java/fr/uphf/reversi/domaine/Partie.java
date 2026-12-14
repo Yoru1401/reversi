@@ -46,11 +46,12 @@ public class Partie {
         for (Position r : retournes) {
             plateau.poser(r, joueurCourant);
         }
-        if (aUnCoup(joueurCourant.adverse())) {
-            joueurCourant = joueurCourant.adverse();
-        }
 
-        if (estTerminee()) {
+        // Écoconception : on réutilise le résultat de la passe au lieu d'appeler estTerminee()
+        Couleur adverse = joueurCourant.adverse();
+        if (aUnCoup(adverse)) {
+            joueurCourant = adverse;              // l'adversaire peut jouer : la partie continue
+        } else if (!aUnCoup(joueurCourant)) {     // l'adversaire passe, et le joueur courant ne peut pas jouer non plus : fin
             notifications.partieTerminee(plateau.compter(Couleur.NOIR), plateau.compter(Couleur.BLANC));
         }
 
