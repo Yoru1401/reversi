@@ -44,4 +44,19 @@ class PartieTest {
         assertFalse(new Partie().estTerminee());
     }
 
+        @Test
+    void partieTermineeQuandPersonneNePeutJouer() {
+        Plateau p = new Plateau();
+        p.poser(new Position(0, 0), Couleur.NOIR);
+        p.poser(new Position(0, 1), Couleur.BLANC);
+        p.poser(new Position(7, 0), Couleur.NOIR);
+        p.poser(new Position(7, 1), Couleur.BLANC);
+        Partie partie = new Partie(p);
+
+        partie.jouer(new Position(0, 2)); // Blanc passe
+        partie.jouer(new Position(7, 2)); // plus aucun pion blanc
+
+        assertTrue(partie.estTerminee());
+    }
+
 }
