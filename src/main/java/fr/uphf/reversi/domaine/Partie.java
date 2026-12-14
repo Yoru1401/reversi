@@ -52,7 +52,6 @@ public class Partie {
     }
 
     public boolean estTerminee() {
-        return false;
+        return !aUnCoup(Couleur.NOIR) && !aUnCoup(Couleur.BLANC);
     }
-
 }
