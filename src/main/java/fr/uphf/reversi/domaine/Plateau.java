@@ -12,10 +12,29 @@ public class Plateau {
         p.poser(new Position(4, 4), Couleur.BLANC);
         return p;
     }
-    public Couleur get(Position pos)            { return cases[pos.ligne()][pos.colonne()]; }
-    public void poser(Position pos, Couleur c)  { cases[pos.ligne()][pos.colonne()] = c; }
+
+    public Couleur get(Position pos) {
+        return cases[pos.ligne()][pos.colonne()];
+    }
+
+    public void poser(Position pos, Couleur c) {
+        cases[pos.ligne()][pos.colonne()] = c;
+    }
+
     public boolean contient(Position pos) {
         return pos.ligne() >= 0 && pos.ligne() < TAILLE
-            && pos.colonne() >= 0 && pos.colonne() < TAILLE;
+                && pos.colonne() >= 0 && pos.colonne() < TAILLE;
     }
+
+    public int compter(Couleur c) {
+        int n = 0;
+        for (int l = 0; l < TAILLE; l++) {
+            for (int col = 0; col < TAILLE; col++) {
+                if (cases[l][col] == c)
+                    n++;
+            }
+        }
+        return n;
+    }
+
 }
